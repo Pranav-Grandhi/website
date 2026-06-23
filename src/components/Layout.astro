@@ -1,0 +1,26 @@
+---
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import { type SEOProps, SEO } from "astro-seo";
+
+import "../styles/global.css";
+
+export type Props = SEOProps;
+
+const props = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-open-runde" preload />
+    <ClientRouter />
+    <SEO {...props} />
+  </head>
+  <body class="text-sm text-neutral-950 antialiased">
+    <main class="mx-auto max-w-lg px-8 py-24 sm:px-0">
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,13 +1,78 @@
 ---
-import "../styles/global.css";
+import { getCollection } from "astro:content";
+import { format } from "date-fns";
+
+import Layout from "../components/Layout.astro";
+
+const posts = await getCollection("posts");
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-  </head>
-  <body>
-    <h1 class="text-3xl font-bold underline">Hello, World</h1>
-  </body>
-</html>
+<Layout
+  title="Pranav Grandhi"
+  description="I'm Pranav, a computer science student interested in how software shapes thinking, building, and coordination."
+  canonical="https://pgrandhi.com"
+  openGraph={{
+    basic: {
+      title: "Pranav Grandhi",
+      type: "website",
+      image: "https://pgrandhi.com/images/og/home.png",
+      url: Astro.props.url,
+    },
+    optional: {
+      siteName: "Pranav Grandhi",
+      locale: "en_US",
+    },
+  }}
+  twitter={{
+    card: "summary_large_image",
+    title: "Pranav Grandhi",
+    image: "https://pgrandhi.com/images/og/home.png",
+    creator: "@Pranav_Grandhi",
+  }}
+  extend={{
+    link: [
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+    ],
+  }}
+>
+  <header class="text-neutral-700">
+    <p>Hey there!</p>
+    <p class="mt-3">
+      I'm Pranav, an incoming senior at UW-Madison studying computer science.
+    </p>
+    <p class="mt-3">
+      I spend most of my time thinking about how software shapes the way people
+      think, build, and coordinate.
+    </p>
+  </header>
+  <section class="mt-16">
+    <h2 class="text-neutral-400">Writing</h2>
+    <ul class="mt-6 space-y-1">
+      {
+        posts.map((post) => (
+          <li class="flex justify-between">
+            <a
+              href={`/posts/${post.id}`}
+              transition:name={`post-title-${post.id}`}
+              class="after:ml-1 after:text-neutral-400 after:opacity-0 after:transition-opacity after:content-['↗'] hover:after:opacity-100"
+            >
+              {post.data.title}
+            </a>
+            <time
+              datetime={post.data.pubDate.toISOString()}
+              transition:name={`post-date-${post.id}`}
+              class="text-neutral-400"
+            >
+              {format(post.data.pubDate, "MMMM dd, yyyy")}
+            </time>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
