@@ -11,18 +11,22 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const postUrl = new URL(`/posts/${post.id}`, Astro.site).href;
+const ogImageUrl = new URL(`/images/og/${post.id}.png`, Astro.site).href;
 ---
 
 <Layout
   title={post.data.title}
+  titleTemplate="%s - Pranav Grandhi"
   description={post.data.description}
-  canonical={`https://pgrandhi.com/posts/${post.id}`}
+  canonical={postUrl}
   openGraph={{
     basic: {
       title: post.data.title,
       type: "article",
-      image: `https://pgrandhi.com/images/og/${post.id}.png`,
-      url: `https://pgrandhi.com/posts/${post.id}`,
+      image: ogImageUrl,
+      url: postUrl,
     },
     optional: {
       description: post.data.description,
@@ -34,7 +38,7 @@ const { Content } = await render(post);
     card: "summary_large_image",
     title: post.data.title,
     description: post.data.description,
-    image: `https://pgrandhi.com/images/og/${post.id}.png`,
+    image: ogImageUrl,
     creator: "@Pranav_Grandhi",
   }}
   extend={{
@@ -43,28 +47,30 @@ const { Content } = await render(post);
         name: "article:published_time",
         content: post.data.pubDate.toISOString(),
       },
+      { name: "article:author", content: "Pranav Grandhi" },
     ],
   }}
-/>
-<a
-  href="/"
-  class="fixed top-5 left-8 flex gap-x-1 text-neutral-400 transition-[color] hover:text-neutral-600"
 >
-  <span>↖</span>
-  <span>Home</span>
-</a>
-<article>
-  <header class="flex justify-between">
-    <h1 transition:name={`post-title-${post.id}`}>{post.data.title}</h1>
-    <time
-      datetime={post.data.pubDate.toISOString()}
-      transition:name={`post-date-${post.id}`}
-      class="text-neutral-400"
-    >
-      {format(post.data.pubDate, "MMMM dd, yyyy")}
-    </time>
-  </header>
-  <div class="mt-6 text-neutral-700 [&>p:not(:first-child)]:mt-3">
-    <Content />
-  </div>
-</article>
+  <a
+    href="/"
+    class="absolute top-6 left-8 flex gap-x-1 text-neutral-400 transition-[color] hover:text-neutral-600 sm:fixed"
+  >
+    <span>↖</span>
+    <span>Home</span>
+  </a>
+  <article>
+    <header class="flex justify-between">
+      <h1 transition:name={`post-title-${post.id}`}>{post.data.title}</h1>
+      <time
+        datetime={post.data.pubDate.toISOString()}
+        transition:name={`post-date-${post.id}`}
+        class="text-neutral-400"
+      >
+        {format(post.data.pubDate, "MMMM dd, yyyy")}
+      </time>
+    </header>
+    <div class="mt-6 text-neutral-700 [&>p:not(:first-child)]:mt-3">
+      <Content />
+    </div>
+  </article>
+</Layout>

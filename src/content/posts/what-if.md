@@ -1,7 +1,7 @@
 ---
 title: What If?
 pubDate: June 23, 2026
-description: Why do we stop ourselves from sharing our work? An honest look at perfectionism, the fear of criticism, and shifting from optimizing for certainty to optimizing for feedback.
+description: A reflection on perfectionism, fear, and why optimizing for certainty kept me from sharing my work.
 ---
 
 Recently, I've had to accept a difficult reality: I've spent years trapped in a loop of optimizing for certainty rather than action.
